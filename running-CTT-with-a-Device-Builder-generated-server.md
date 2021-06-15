@@ -26,6 +26,8 @@ PICS (add new PICS)
   automatically selected, e.g. do not change
 - Optional Security Virtual Resources:
   - oic.r.roles
+  - oic.r.sdi
+  - oic.r.sp
 - Ownership Transfer Methods
   - Just works
   - PKI
