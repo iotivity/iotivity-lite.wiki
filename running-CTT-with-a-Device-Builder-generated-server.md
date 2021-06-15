@@ -37,7 +37,8 @@ PICS (add new PICS)
 - On-Boarding Tool: no selection
 - OCF Device-to-Cloud: no selection
 - Mediator Configuration: no selection
-- Optional Features: leave as is
+- Optional Features: 
+  - enable: Does your device support the OCF Batch Interface?
 - IPv6 Scopes: leave as is
 
 Save the PICS and download it to the PC where CTT is running.
