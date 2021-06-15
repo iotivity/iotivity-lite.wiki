@@ -20,3 +20,24 @@ with the a single resource of type: oic.r.switch.binary.
 The default make options are:
 - SECURE
 - PKI
+- OSCORE
+
+Hence build the application with 
+`sh build.sh OSCORE=0`
+to remove the OSCORE payload security feature from the code.
+
+The generated code includes code the onboarding mechanisms:
+- Just works
+- PKI onboarding
+
+
+
+# Changing Onboarding mechanisms
+- Random Pin onboarding
+    This feature can be enabled by using compile flag OC_SECURITY_PIN 
+- PKI onboarding
+    This feature can be disabled by removing code ( by comment out functions)
+     - oc_pki_add_mfg_cert
+     - oc_pki_add_mfg_cert
+     - oc_pki_add_mfg_trust_anchor
+
