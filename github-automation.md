@@ -1,19 +1,37 @@
-# Building
+# Work Flows
 
-## Linux - make
-various targets are being build 
+## Building work flows
 
-## Android - make
+### build
 
-The swig library is being build on Linux.
+various targets are being build on Linux via Make
 
-# Doxygen
+### Android
 
-## pull requests
+The swig library is being build on Linux via Make
+
+### cmake-linux
+
+Linux variant being made via cmake
+
+### cmake-windows
+
+Windows variant being made via cmake
+
+## Testing
+
+## unittest
+
+gtests are executed that are placed in the various folders.
+being build with make. 
+
+## Doxygen
+
+### pull requests
 
 - All pull request are checked on doxygen conformance
 
-## merge
+### publication on merge
 
 When a pull request is merged, the original pull request triggers the creation & publishing of doxygen 
 
