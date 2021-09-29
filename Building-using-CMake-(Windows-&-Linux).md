@@ -11,4 +11,4 @@ On Linux, you build using `make`, while on Windows you must open the generated .
 
 You can configure the way Iotivity is built by modifying the CMake Cache Variables. These are found in `build/CMakeCache.txt`. All variables that control Iotivity have the "OC_" prefix.
 
-For instance, if you want to disable security, you must open `build/CMakeCache.txt` in a text editor, search for `OC_SECURITY_ENABLED` and then change its assigned value to `OFF`. The next time the proj
+For instance, if you want to disable security, you must open `build/CMakeCache.txt` in a text editor, search for `OC_SECURITY_ENABLED` and then change its assigned value to `OFF`. The next time the project is built, security will be disabled throughout all applications.
