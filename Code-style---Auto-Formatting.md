@@ -7,7 +7,7 @@ The code style that is being enforced is located at:
 
 https://github.com/iotivity/iotivity-lite/blob/master/.clang-format
 
-## formatting
+## Automatic Formatting
 
 When a pull request is created, and it fails on code style.
 Then add to a comment of the pull request the following text:
@@ -16,7 +16,7 @@ Then add to a comment of the pull request the following text:
 
 The CI system will perform the auto formatter on the code of the pull request.
 
-## ignoring formatting
+## Ignoring Formatting in Code
 
 The formatting can be ignored by placing code between 
 //clang-format off and //clang-format on.
