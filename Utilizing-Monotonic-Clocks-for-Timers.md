@@ -65,6 +65,7 @@ int main() {
     return -1;
   }
   pthread_condattr_destroy(&attr);
+
   while (!terminated) {
     oc_clock_time_t next_event_mt = oc_main_poll_v1();
     pthread_mutex_lock(&mutex);
