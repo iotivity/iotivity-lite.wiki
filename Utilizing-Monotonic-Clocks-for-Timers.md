@@ -1,6 +1,6 @@
 Version: 2.2.5.6
 
-In this update, the internal structures `oc_timer` and `oc_etimer` have undergone significant revisions to incorporate the use of a monotonic clock instead of the system time clock. The purpose of these timers is to measure durations accurately, and the adoption of a steady monotonic clock provides a more reliable implementation.
+In this update, the internal structures `oc_timer` and `oc_etimer` have undergone significant revisions to incorporate the use of a monotonic clock instead of the absolute time system clock (CLOCK_REALTIME to CLOCK_MONOTONIC/CLOCK_MONOTONIC_RAW on POSIX system). The purpose of these timers is to measure durations accurately, and the adoption of a steady monotonic clock provides a more reliable implementation.
 
 The shift from relying on the system clock is motivated by its vulnerability to system time changes. Such changes can occur either through user intervention or by synchronization with a timer server. In a particularly problematic scenario, adjusting the system time backward by one hour would result in no timers firing for at least one hour.
 
