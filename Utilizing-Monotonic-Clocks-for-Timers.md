@@ -18,7 +18,7 @@ To check at runtime whether monotonic clock is available, call `oc_clock_time_ha
 
 Changes to timers affect the main event loop. The standard implementation of the loop in applications previously used `oc_main_poll` which returns the absolute time of the next event. This time was used to calculate the next wake-up time.
 
-### Linux Example of Run Loop Implementation using `oc_main_poll()`:
+### Run Loop Implementation using `oc_main_poll()` on Linux:
 
 ```C
 while (!terminated) {
