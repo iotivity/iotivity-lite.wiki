@@ -72,7 +72,7 @@ int main() {
     if (next_event_mt == 0) {
       pthread_cond_wait(&cv, &mutex);
     } else {
-      struct timespec next_event = { 1, 0 };
+      struct timespec next_event = { 0, 0 };
       oc_clock_time_t next_event_cv;
       if (oc_clock_monotonic_time_to_posix(next_event_mt, CLOCK_MONOTONIC,
                                            &next_event_cv)) {
