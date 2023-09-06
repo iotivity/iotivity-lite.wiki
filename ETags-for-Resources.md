@@ -1,5 +1,3 @@
-[DRAFT]
-
 Version: 2.2.5.7
 
 **ETags (Entity Tags)** are a vital element of CoAP (Constrained Application Protocol), serving the critical purpose of uniquely identifying distinct versions of a resource. ETags are instrumental in optimizing resource caching and facilitating efficient communication between CoAP clients and servers.
