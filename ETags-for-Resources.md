@@ -60,7 +60,7 @@ By default, the discovery resource is not observable. To enable observation, you
 
 #### Batch Observation of the Discovery Resource
 
-To enable batch observations of the discovery resource, you must enable batch support for the resource using `OC_RES_BATCH_SUPPORT` ([GET request with Batch interface](#discovery-resource)).
+To enable batch observations of the discovery resource, you must enable batch support for the resource using `OC_RES_BATCH_SUPPORT` ([enabling Batch interface for the discovery resource](#discovery-resource)).
 
 The payload of the observation is similar to the payload of the batch GET response. For the registration request, the payload remains the same. However, the observation notification does not include the payloads of all sub-resources but only the payloads of resources that have been modified. The sending of batch observation notifications is asynchronous. It is possible that multiple resources observed by the same client are modified. In this case, only a single notification is sent, containing the payloads of all the modified resources.
 
