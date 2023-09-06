@@ -69,6 +69,10 @@ int main() {
   while (!terminated) {
     oc_clock_time_t next_event_mt = oc_main_poll_v1();
     pthread_mutex_lock(&mutex);
+    if (oc_main_needs_poll()) {
+      pthread_mutex_unlock(&mutex);
+      continue;
+    }
     if (next_event_mt == 0) {
       pthread_cond_wait(&cv, &mutex);
     } else {
@@ -86,6 +90,18 @@ int main() {
 }
 ```
 
+To ensure correct synchronization when using this form the run loop your signalization callback must call `pthread_cond_signal` with locked `mutex`.
+
+```C
+void
+signal_event_loop(void)
+{
+  pthread_mutex_lock(&mutex);
+  pthread_cond_signal(&cv);
+  pthread_mutex_unlock(&mutex);
+}
+```
+
 ### Migration to `oc_main_poll_v1` on Windows
 
 Condition variables on Windows use relative time, so the migration is simpler:
@@ -99,6 +115,11 @@ int main() {
   InitializeConditionVariable(&cv);
   while (!terminated) {
     oc_clock_time_t next_event_mt = oc_main_poll_v1();
+    EnterCriticalSection(&cs);
+    if (oc_main_needs_poll()) {
+      LeaveCriticalSection(&cs);
+      continue;
+    }
     if (next_event_mt == 0) {
       SleepConditionVariableCS(&cv, &cs, INFINITE);
     } else {
@@ -108,10 +129,26 @@ int main() {
           &cv, &cs, (DWORD)((next_event_mt - now_mt) * 1000 / OC_CLOCK_SECOND));
       }
     }
+    LeaveCriticalSection(&g_cs);
   }
   // ...
 }
 ```
+To ensure correct synchronization when using this form the run loop your signalization callback must call `WakeConditionVariable` inside the critical section `cs`.
+
+```C
+void
+signal_event_loop(void)
+{
+  EnterCriticalSection(&cs);
+  WakeConditionVariable(&cv);
+  LeaveCriticalSection(&cs);
+}
+```
+
+### Race condition in main run loop 
+
+A race condition between pthread_cond_signal and pthread_cond_wait/pthread_cond_timedwait (Linux, Android, ESP32); WakeConditionVariable and SleepConditionVariableCS (Windows) was found in an earlier version of the code snippets. See https://github.com/iotivity/iotivity-lite/issues/519 . The code has been updating to avoid the race condition.
 
 ## Next Steps
 
