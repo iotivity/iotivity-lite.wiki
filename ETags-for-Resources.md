@@ -26,6 +26,7 @@ When building with `make`, enabling the ETag feature requires the `ETAG` switch.
 ```sh
 cd port/linux
 make ETAG=1
+```
 
 ## Resource ETag in IoTivity-lite
 
@@ -43,22 +44,30 @@ Regarding GET requests:
 
 ## Handling GET Requests with Batch Interface
 
-The batch interface serves as a mechanism for interacting with a collection of resources using a single request. This interface is supported by collection resources, the Discovery (/oic/res) resource, and custom user-created resources that incorporate batch interface support. (As of version 2.2.5.7, the ETag feature is fully implemented only for the Discovery resource.)
+The batch interface serves as a mechanism for interacting with a collection of resources using a single request. This interface is supported by collection resources, the Discovery (/oic/res) resource, and custom user-created resources that incorporate batch interface support. (As of version 2.2.5.7, the ETag feature for batch interface is fully implemented only for the Discovery resource.)
 
 ### Discovery Resource
 
-The discovery resource supports the batch interface when `OC_RES_BATCH_SUPPORT` is defined in `config.h`. When querying the discovery resource with the batch interface, it is treated as a collection of selected, discoverable, and accessible resources. In this context, "selected" denotes all resources except the discovery resource itself, the '/.well-known/core' resource, and secure vertical resources. "Inaccessible" signifies that for secure builds, the resource must have defined ACLs that grant access. The response payload to the batch request contains an array of payloads for the sub-resources. Each item in this array is enhanced by an "etag" property containing the ETag of the corresponding resource. The batch response ETag is calculated as the highest ETag value derived from the sub-resources and the ETag of the discovery resource itself.
+The discovery resource supports the batch interface when `OC_RES_BATCH_SUPPORT` is defined in your application's `config.h` or during compilation. When querying the discovery resource with the batch interface, it is treated as a collection of selected, discoverable, and accessible resources. In this context, "selected" denotes all resources except the discovery resource itself, the '/.well-known/core' resource, and secure vertical resources. "Inaccessible" signifies that for secure builds, the resource must have defined ACLs that grant access. The response payload to the batch request contains an array of the default interface payloads for the sub-resources. Each item in this array is enhanced by an "etag" property containing the ETag of the corresponding resource. The batch response ETag is calculated as the highest ETag value derived from the sub-resources and the ETag of the discovery resource itself.
 
 ## Handling Observations
 
-### Observing a resource
+Clients can register for observing observable resources. IoTivity-lite sends notification messages to the client whenever an observed resource is updated. The payload of the notification is identical to the payload received in response to a GET request for that resource. The interface used for these notifications corresponds to the interface specified in the registration request. For observations registered with Batch interface the default interface of the resource is used.
 
-TODO
+Observation with the Batch interface is supported by the same set of resources as GET requests with the Batch interface. (As of version 2.2.5.7, the ETag feature for the Batch interface is fully implemented only for the Discovery resource.)
 
-### Batch observing a resource
+### Observation of the Discovery Resource
 
-TODO
+By default, the discovery resource is not observable. To enable observation, you must enable it in your build configuration. In CMake, set `-DOC_DISCOVERY_RESOURCE_OBSERVABLE_ENABLED=ON`. In Make, use `OICRES_OBSERVABLE=1`. Alternatively, define `OC_DISCOVERY_RESOURCE_OBSERVABLE` in your `config.h` file.
 
+#### Batch Observation of the Discovery Resource
 
-- updates by POST/PUT automatically update resources ETag and send notifications
-- after API update of a resource use `oc_notify_resource_changed` to update ETag and notify observers
+To enable batch observations of the discovery resource, you must enable batch support for the resource using `OC_RES_BATCH_SUPPORT` (see the Discovery Resource section).
+
+The payload of the observation is similar to the payload of the batch GET response. For the registration request, the payload remains the same. However, the observation notification does not include the payloads of all sub-resources but only the payloads of resources that have been modified. The sending of batch observation notifications is asynchronous. It is possible that multiple resources observed by the same client are modified. In this case, only a single notification is sent, containing the payloads of all the modified resources.
+
+## Updating a Resource
+
+When a resource is successfully updated by a POST or PUT request, the ETag of the resource is refreshed, and notifications are scheduled to be sent to the observers of the resource.
+
+However, resources can also be modified through the API. Whenever you modify a resource within an event handler using the API, you must notify the library about the changes. To refresh the resource's ETag, use `oc_resource_update_etag` from `oc_etag.h`. To refresh the ETag and notify observers about the changes, use `oc_notify_resource_changed` from `oc_api.h`.
