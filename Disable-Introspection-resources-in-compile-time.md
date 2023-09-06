@@ -1,3 +1,5 @@
+Version: 2.2.5.7
+
 There are two introspection resources available:
 
 - `/oc/wk/introspection`
