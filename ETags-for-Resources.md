@@ -1,3 +1,5 @@
+[DRAFT]
+
 Version: 2.2.5.7
 
 ETags (Entity Tags) in CoAP (Constrained Application Protocol) are used to uniquely identify different versions of a resource. They play a crucial role in resource caching and efficient communication between CoAP clients and servers.
@@ -24,9 +26,15 @@ make ETAG=1
 
 ## Resource ETag
 
-TODO
+In IoTivity-lite each resource is represented by a `oc_resource_t` structure and when the ETag feature is enabled the structure is extended by an `etag` member.
+
+Internally, the ETag values are based on system time values returned by `oc_clock_time()` and the last used value of an ETag. Based on these two values the new ETag is calculated to ensure that each resource has a unique ETag.
 
 ### GET request
+
+If client sends a valid GET request without an ETag he will receive a 2.05 (Content) response which will contain the full representation of the resource. The CoAP response will feature the ETag option with the current ETag of the queried resource.
+
+Content (2.05) or Valid (2.03)
 
 TODO
 
