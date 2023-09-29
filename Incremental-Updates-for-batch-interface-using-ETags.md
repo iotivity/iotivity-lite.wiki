@@ -1,3 +1,7 @@
+WORK-IN-PROGRESS
+
+
+
 ## Discovery resource
 
 When querying the discovery resource with the batch interface the response can be very large, because it contains the payloads of selected discoverable and accessible resources. We can use the ETag CoAP option to avoid sending the payload again if we request it previously and no changes occurred when we request it again. However, once at least one relevant resource was updated, created or delete, the previous ETag is no longer valid and we will receive the full payload again. This corresponds to the specification in RFC 7252.
