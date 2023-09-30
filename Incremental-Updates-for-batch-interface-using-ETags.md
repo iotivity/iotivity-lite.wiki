@@ -1,29 +1,32 @@
-WORK-IN-PROGRESS
+## Discovery Resource
 
-
-
-## Discovery resource
-
-When querying the discovery resource with the batch interface the response can be very large, because it contains the payloads of selected discoverable and accessible resources. We can use the ETag CoAP option to avoid sending the payload again if we request it previously and no changes occurred when we request it again. However, once at least one relevant resource was updated, created or delete, the previous ETag is no longer valid and we will receive the full payload again. This corresponds to the specification in RFC 7252.
+When querying the discovery resource with the batch interface, the response can become extensive because it contains the payloads of selected discoverable and accessible resources. To optimize this process and reduce unnecessary data transfer, we can leverage the ETag CoAP option. By utilizing ETags, we can avoid resending the entire payload if we have previously requested it and no changes have occurred. However, it's important to note that once at least one relevant resource has been updated, created, or deleted, the previous ETag becomes invalid, and we will receive the full payload again. This behavior aligns with the specifications outlined in RFC 7252.
 
 ### Incremental Updates
 
-We extend the ETag functionality to avoid sending the full payload if possible. We can utilize the properties of the IoTivity ETag implementation, namely:
+We have extended the functionality of ETags to further enhance efficiency by avoiding the transmission of redundant data whenever possible. This optimization relies on specific properties of the IoTivity ETag implementation:
 
-* all resource ETags are unique
-* ETags are strictly increasing (the later a resource has been created or updated the higher etag it will have)
-* on device reset the ETags are regenerated (so the ordering of resource ETags might have changed)
+- All resource ETags are unique.
+- ETags are strictly increasing, meaning that the later a resource is created or updated, the higher its ETag value will be.
+- ETags are regenerated on device reset, potentially altering the order of resource ETags.
 
-So if the device has not been reset then we can use a previous ETag value to find which resources have been changed since that ETag was generated. (All resources that have an ETag with value higher than the previous ETag have been updated or created). So we can devise the following algorithm:
+When the device has not undergone a reset, we can employ a previous ETag value to determine which resources have changed since that ETag was generated. In essence, all resources with ETag values higher than the previous ETag have been updated or created. To implement this mechanism, we can follow this algorithm:
 
-* Device receive a list of ETags
-* Iterate all the receive ETags and find the maximum ETag value for which a resource exists in the device
-  * If at least one such ETag exists in the list then we know that the device has not been reset
-* When generating a batch response payload, skip the payload of resources that have an ETag value that is equal or lower than the maximum ETag. The user has received the content of those resources previously and the contents are still valid.
+1. The device receives a list of ETags.
+2. Iterate through the received ETags and identify the maximum ETag value for which a corresponding resource exists on the device.
+   - If at least one such ETag exists in the list, we conclude that the device has not been reset.
+3. When generating a batch response payload, omit the payloads of resources that possess an ETag value equal to or lower than the maximum ETag. These resources have already been provided to the user, and their contents remain valid.
 
+## Implementation
 
-## See also:
-(ETags for Resources)[https://github.com/iotivity/iotivity-lite/wiki/ETags-for-Resources]
+While RFC 7252 already allows the CoAP request to contain multiple ETags, the behavior differs from the one specified for incremental updates above. To avoid breaking the standard behavior, we utilize the query options of a CoAP request.
 
-## TODO:
-* Incremental updates for collections
+When the `incChanges` key is found in the query, the value for the key is expected to be a comma-separated list of ETags encoded in URL-safe base64 without padding (see RFC 4648, 5. Base 64 Encoding with URL and Filename Safe Alphabet). It's possible to provide multiple `incChanges` key-value pairs in the CoAP query options, and all will be examined. All valid ETags found in the CoAP Query and ETag options will be used as input for the algorithm.
+
+## Additional Resources
+
+- [ETags for Resources](https://github.com/iotivity/iotivity-lite/wiki/ETags-for-Resources)
+
+## TODO
+
+- Implement incremental updates for collections.
