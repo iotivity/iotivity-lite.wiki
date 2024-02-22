@@ -2,6 +2,8 @@ Welcome to the iotivity-lite wiki!
 
 Latest updates:
 
+v2.2.5.10:
+
 * [Incremental Updates for Batch interface](https://github.com/iotivity/iotivity-lite/wiki/Incremental-Updates-for-batch-interface-using-ETags)
 
 v2.2.5.7:
