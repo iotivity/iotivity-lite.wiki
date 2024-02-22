@@ -57,8 +57,6 @@ The `cis` and `sid` properties can be modified with a POST request. Similar to a
 
 If OCF Cloud provides `redirecturi` property in the response during Device Registration then the currently selected cloud server is replaced by a new server with the same ID, but with the URI contained in the `redirecturi` property.
 
-Sure, here's the rewritten text incorporating the suggestions:
-
 ## Retry
 
 If any of the onboarding steps (except registration) to an OCF cloud fail, or if an onboarded device loses connection to the OCF Cloud, the retry mechanism will kick in. The retry mechanism tries indefinitely to reconnect to the cloud in periodic intervals. The retry loop makes six attempts at increasing time intervals (2s, 4s, 8s, 16s, 32s, 64s; as of version v2.2.5.12). Once the sixth attempt has been made, the retry mechanism is reset and starts again. 
