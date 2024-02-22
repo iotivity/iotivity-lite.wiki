@@ -1,8 +1,6 @@
-## Device with Cloud Support
-
 When provisioning to an OCF Cloud is initiated, the URI of the OCF Cloud is sourced from the `cis` property of the Cloud Configuration resource. (The identity of the OCF Cloud is stored in the `sid` property of the resource). Previously, the device could only store a single (URI, ID) pair. A scenario might arise where the primary cloud server is unavailable; in this case, the device detects the loss of the cloud connection and attempts to reconnect at periodic intervals. However, if a backup cloud server is available, we want the device to attempt to connect there if the primary server is down. To address this scenario, support for setting multiple cloud servers and selecting between them was added.
 
-### Cloud Configuration Resource
+## Cloud Configuration Resource
 
 The Cloud Configuration resource has been extended with the `x.org.iotivity.servers` property, which is a list of available cloud servers. Each item in this list is a pair consisting of a URI and an ID. The URIs must be unique, while the IDs may not be.
 
@@ -43,22 +41,27 @@ A new C API is available to modify the cloud servers in the [oc_cloud.h](https:/
 - `oc_cloud_selected_server`: Returns the selected server.
 - `oc_cloud_iterate_servers`: Iterates over the list.
 
-#### oc_cloud_provision_conf_resource
+### Persistence
+
+The list of cloud servers and current selection are stored as part of the cloud data in the persistent storage. Each change in the selection of the cloud server triggers saving of the data to the storage. Therefore, both the list of servers and the selection persist after device restart.
+
+### oc_cloud_provision_conf_resource
 
 Calling `oc_cloud_provision_conf_resource` with valid parameters updates the Cloud Resource configuration, and this update also changes the list of available cloud servers. The original list of servers is replaced with a list containing a single server, whose properties are set to the values of the parameters provided to the function call.
 
-### Modifying cloud servers by a POST request
+## Modifying cloud servers by a POST request
+
+The `cis` and `sid` properties can be modified with a POST request. Similar to a call to `oc_cloud_provision_conf_resource`, such a POST request will replace the original list of cloud servers with a list containing a single server, whose properties are set to the `cis` and `sid` properties contained in the request payload.
+
+## Redirect
 
 TODO
 
-### Persistence
+## Retry
 
 TODO
 
-### Redirect
+## TODO
 
-TODO
-
-### Retry
-
-TODO
+- Extend `oc_cloud_provision_conf_resource` to allow setting of multiple cloud servers
+- Extend the Cloud Configuration, so the `x.org.iotivity.servers` can be set by a POST request
