@@ -35,11 +35,18 @@ As a minor optimization, when your device contains only a single available serve
 
 ### Modifying cloud servers by C API
 
-TODO
+New C API to modify the cloud servers is available in the [oc_cloud.h](https://iotivity.org/iotivity-lite-doxygen/oc__cloud_8h.html) public header.
+
+* `oc_cloud_add_server` - to add a server to the list of available cloud servers
+* `oc_cloud_remove_server` - to remove a server from the list
+* `oc_cloud_select_server` - to select a server from the list
+* `oc_cloud_selected_server` - to return the selected server
+* `oc_cloud_iterate_servers` - to iterate over the list
 
 #### oc_cloud_provision_conf_resource
 
-TODO
+Calling `oc_cloud_provision_conf_resource` with valid parameters will update the Cloud Resource configuration and this update will also change the list of available cloud servers. The original list of servers will be replaced with a list containing a single server, whose properties will be set to values of the parameters provided to the function call.
+
 
 ### Modifying cloud servers by a POST request
 
