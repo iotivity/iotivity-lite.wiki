@@ -31,27 +31,27 @@ All available cloud servers are listed in the `x.org.iotivity.servers` property.
 
 As a minor optimization, when your device contains only a single available server, the `x.org.iotivity.servers` property is not returned in the response to a GET request on the resource. However, the `cis` and `sid` properties are returned and contain the values from the selected server. This ensures backward compatibility of devices with a single available cloud server.
 
-### Modifying Cloud Servers via C API
+### Modifying cloud server addresses via C API
 
 A new C API is available to modify the cloud servers in the [oc_cloud.h](https://iotivity.org/iotivity-lite-doxygen/oc__cloud_8h.html) public header.
 
-- `oc_cloud_add_server`: Adds a server to the list of available cloud servers.
-- `oc_cloud_remove_server`: Removes a server from the list.
-- `oc_cloud_select_server`: Selects a server from the list.
-- `oc_cloud_selected_server`: Returns the selected server.
-- `oc_cloud_iterate_servers`: Iterates over the list.
+- `oc_cloud_add_server_address`: Adds a server address to the list of available cloud server addresses.
+- `oc_cloud_remove_server_address`: Removes a server address from the list.
+- `oc_cloud_select_server_address`: Selects a server address from the list.
+- `oc_cloud_selected_server_address`: Returns the selected server address.
+- `oc_cloud_iterate_server_addresses`: Iterates over the list.
 
 ### Persistence
 
-The list of cloud servers and current selection are stored as part of the cloud data in the persistent storage. Each change in the selection of the cloud server triggers saving of the data to the storage. Therefore, both the list of servers and the selection persist after device restart.
+The list of cloud server addresses and current selection are stored as part of the cloud data in the persistent storage. Each change in the selection of the cloud server address triggers saving of the data to the storage. Therefore, both the list of server addresses and the selection persist after device restart.
 
 ### oc_cloud_provision_conf_resource
 
-Calling `oc_cloud_provision_conf_resource` with valid parameters updates the Cloud Resource configuration, and this update also changes the list of available cloud servers. The original list of servers is replaced with a list containing a single server, whose properties are set to the values of the parameters provided to the function call.
+Calling `oc_cloud_provision_conf_resource` with valid parameters updates the Cloud Resource configuration, and this update also changes the list of available cloud server addresses. The original list of server addresses is replaced with a list containing a single server address, whose properties are set to the values of the parameters provided to the function call.
 
 ## Modifying cloud servers by a POST request
 
-The `cis`, `sid` and `x.org.iotivity.servers` properties can be modified with a POST request. Similar to a call to `oc_cloud_provision_conf_resource`, such a POST request will replace the original list of cloud servers with a list containing the selected server, whose properties are set to the `cis` and `sid` properties contained in the request payload and the array of servers defined by the `x.org.iotivity.servers` property.
+The list of cloud server addresses and the selection can be modified by a POST request. Similar to a call to `oc_cloud_provision_conf_resource`, such a POST request will replace the original list of cloud servers with a list containing the selected server, whose properties are set to the `cis` and `sid` properties and the array of servers defined by the `x.org.iotivity.servers` property contained in the request payload.
 
 ## Redirect
 
