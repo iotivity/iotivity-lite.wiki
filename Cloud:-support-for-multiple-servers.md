@@ -51,7 +51,7 @@ Calling `oc_cloud_provision_conf_resource` with valid parameters updates the Clo
 
 ## Modifying cloud servers by a POST request
 
-The `cis` and `sid` properties can be modified with a POST request. Similar to a call to `oc_cloud_provision_conf_resource`, such a POST request will replace the original list of cloud servers with a list containing a single server, whose properties are set to the `cis` and `sid` properties contained in the request payload.
+The `cis`, `sid` and `x.org.iotivity.servers` properties can be modified with a POST request. Similar to a call to `oc_cloud_provision_conf_resource`, such a POST request will replace the original list of cloud servers with a list containing the selected server, whose properties are set to the `cis` and `sid` properties contained in the request payload and the array of servers defined by the `x.org.iotivity.servers` property.
 
 ## Redirect
 
@@ -66,4 +66,3 @@ If the behavior of the retry mechanism is customized using `oc_cloud_set_schedul
 ## TODO
 
 - Extend `oc_cloud_provision_conf_resource` to allow setting of multiple cloud servers
-- Extend the Cloud Configuration, so the `x.org.iotivity.servers` can be set by a POST request
