@@ -2,6 +2,8 @@ Welcome to the iotivity-lite wiki!
 
 Latest updates:
 
+v2.2.5.13:
+
 * [Cloud: support for multiple servers](https://github.com/iotivity/iotivity-lite/wiki/Cloud:-support-for-multiple-servers)
 
 v2.2.5.10:
