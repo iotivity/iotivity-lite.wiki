@@ -2,6 +2,10 @@ Welcome to the iotivity-lite wiki!
 
 Latest updates:
 
+v2.2.5.15:
+
+* [Device Provisioning Service](https://github.com/iotivity/iotivity-lite/wiki/Device-Provisioning-Service)
+
 v2.2.5.13:
 
 * [Cloud: support for multiple servers](https://github.com/iotivity/iotivity-lite/wiki/Cloud:-support-for-multiple-servers)
